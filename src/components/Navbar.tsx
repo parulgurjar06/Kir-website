@@ -36,23 +36,11 @@ const Navbar = () => {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link to="/" className="flex-shrink-0 flex items-center gap-2">
-            <svg className={`w-8 h-8 transition-colors ${!isScrolled && isHome ? 'text-white' : 'text-primary-dark'}`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Left vertical acoustic slat (Stem) */}
-              <rect x="3" y="3" width="2.5" height="18" rx="1.25" fill="currentColor" />
-              
-              {/* Equalizer/Soundwave bars forming the right arms of K */}
-              {/* Upper diagonal arm */}
-              <rect x="7" y="9" width="2.5" height="6" rx="1.25" fill="currentColor" />
-              <rect x="11" y="6" width="2.5" height="6" rx="1.25" fill="currentColor" />
-              <rect x="15" y="3" width="2.5" height="6" rx="1.25" fill="currentColor" />
-              
-              {/* Lower diagonal arm */}
-              <rect x="11" y="12" width="2.5" height="6" rx="1.25" fill="currentColor" />
-              <rect x="15" y="15" width="2.5" height="6" rx="1.25" fill="currentColor" />
-            </svg>
-            <span className={`font-bold text-xl tracking-tight ${!isScrolled && isHome ? 'text-white' : 'text-primary-dark'}`}>
-              KIR Enterprises
-            </span>
+            <img 
+              src="/images/logo.png" 
+              alt="KIR Enterprises" 
+              className={`h-12 w-auto transition-all ${!isScrolled && isHome ? 'invert filter brightness-0' : ''}`} 
+            />
           </Link>
 
           {/* Desktop Nav */}

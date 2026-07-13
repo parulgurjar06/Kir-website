@@ -37,33 +37,33 @@ const Contact = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Full Name</label>
-                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue" />
+                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Company</label>
-                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue" />
+                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Email Address</label>
-                    <input type="email" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue" />
+                    <input type="email" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Phone / WhatsApp</label>
-                    <input type="tel" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue" />
+                    <input type="tel" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Country</label>
-                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue" />
+                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Product Interest</label>
-                    <select className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue appearance-none">
+                    <select className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black appearance-none">
                       <option>Acoustic Wall Panels</option>
                       <option>Ceiling Panels</option>
                       <option>Sound Insulation</option>
@@ -75,10 +75,10 @@ const Contact = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-charcoal mb-2">Project Details & Volume Estimate</label>
-                  <textarea rows={4} className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue placeholder-gray-400" placeholder="Tell us about your project requirements..."></textarea>
+                  <textarea rows={4} className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black placeholder-gray-400" placeholder="Tell us about your project requirements..."></textarea>
                 </div>
 
-                <button type="submit" className="w-full py-4 bg-primary-blue text-white font-bold rounded hover:bg-secondary-blue transition-colors text-lg">
+                <button type="submit" className="w-full py-4 bg-black text-white font-bold rounded hover:bg-neutral-800 transition-colors text-lg">
                   Send Inquiry
                 </button>
               </form>
@@ -90,7 +90,7 @@ const Contact = () => {
                 <h2 className="text-3xl font-bold text-primary-dark mb-6">Contact Information</h2>
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary-blue/10 text-primary-blue rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-neutral-100 text-black rounded-full flex items-center justify-center flex-shrink-0">
                       <MapPin size={24} />
                     </div>
                     <div>
@@ -100,17 +100,17 @@ const Contact = () => {
                   </div>
                   
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary-blue/10 text-primary-blue rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-neutral-100 text-black rounded-full flex items-center justify-center flex-shrink-0">
                       <Mail size={24} />
                     </div>
                     <div>
                       <h4 className="font-bold text-primary-dark text-lg">Export Division</h4>
-                      <a href="mailto:exports@kirenterprises.com" className="text-primary-blue hover:underline mt-1 block">exports@kirenterprises.com</a>
+                      <a href="mailto:exports@kirenterprises.com" className="text-black hover:underline mt-1 block font-medium">exports@kirenterprises.com</a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary-blue/10 text-primary-blue rounded-full flex items-center justify-center flex-shrink-0">
+                    <div className="w-12 h-12 bg-neutral-100 text-black rounded-full flex items-center justify-center flex-shrink-0">
                       <Phone size={24} />
                     </div>
                     <div>
@@ -122,7 +122,7 @@ const Contact = () => {
                   <div className="pt-4 border-t border-gray-200">
                     <h4 className="font-bold text-primary-dark text-lg mb-2">Business Hours</h4>
                     <p className="text-charcoal text-sm">Monday - Friday: 9:00 AM - 6:00 PM (IST)</p>
-                    <p className="text-primary-blue text-sm font-medium mt-1">Our team accommodates UK/Europe timezone meetings upon request.</p>
+                    <p className="text-black text-sm font-medium mt-1">Our team accommodates UK/Europe timezone meetings upon request.</p>
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ const Contact = () => {
                 />
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="bg-white px-4 py-2 rounded shadow-md font-medium text-primary-dark flex items-center gap-2">
-                    <MapPin className="text-primary-blue" size={18} /> View on Google Maps
+                    <MapPin className="text-black" size={18} /> View on Google Maps
                   </div>
                 </div>
               </div>
@@ -162,7 +162,7 @@ const Contact = () => {
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
                 >
                   <span className="font-semibold text-primary-dark pr-8">{faq.q}</span>
-                  {openFaq === index ? <Minus className="text-primary-blue flex-shrink-0" size={20} /> : <Plus className="text-primary-blue flex-shrink-0" size={20} />}
+                  {openFaq === index ? <Minus className="text-black flex-shrink-0" size={20} /> : <Plus className="text-black flex-shrink-0" size={20} />}
                 </button>
                 <div 
                   className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${openFaq === index ? 'max-h-40 pb-5 opacity-100' : 'max-h-0 opacity-0'}`}

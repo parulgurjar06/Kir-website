@@ -7,7 +7,6 @@ import WhatsAppFAB from './components/WhatsAppFAB';
 import Home from './pages/Home';
 import About from './pages/About';
 import Products from './pages/Products';
-import Projects from './pages/Projects';
 import Export from './pages/Export';
 import Contact from './pages/Contact';
 
@@ -31,7 +30,6 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<Products />} />
-          <Route path="/projects" element={<Projects />} />
           <Route path="/export" element={<Export />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>

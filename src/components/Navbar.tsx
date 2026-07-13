@@ -24,7 +24,6 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about' },
     { name: 'Products', path: '/products' },
-    { name: 'Projects', path: '/projects' },
     { name: 'Export', path: '/export' },
     { name: 'Contact', path: '/contact' },
   ];
@@ -37,7 +36,20 @@ const Navbar = () => {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link to="/" className="flex-shrink-0 flex items-center gap-2">
-            <div className={`w-8 h-8 flex items-center justify-center rounded bg-primary-blue text-white font-bold text-xl`}>K</div>
+            <svg className={`w-8 h-8 transition-colors ${!isScrolled && isHome ? 'text-white' : 'text-primary-dark'}`} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Left vertical acoustic slat (Stem) */}
+              <rect x="3" y="3" width="2.5" height="18" rx="1.25" fill="currentColor" />
+              
+              {/* Equalizer/Soundwave bars forming the right arms of K */}
+              {/* Upper diagonal arm */}
+              <rect x="7" y="9" width="2.5" height="6" rx="1.25" fill="currentColor" />
+              <rect x="11" y="6" width="2.5" height="6" rx="1.25" fill="currentColor" />
+              <rect x="15" y="3" width="2.5" height="6" rx="1.25" fill="currentColor" />
+              
+              {/* Lower diagonal arm */}
+              <rect x="11" y="12" width="2.5" height="6" rx="1.25" fill="currentColor" />
+              <rect x="15" y="15" width="2.5" height="6" rx="1.25" fill="currentColor" />
+            </svg>
             <span className={`font-bold text-xl tracking-tight ${!isScrolled && isHome ? 'text-white' : 'text-primary-dark'}`}>
               KIR Enterprises
             </span>
@@ -49,7 +61,7 @@ const Navbar = () => {
               <Link 
                 key={link.name} 
                 to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-primary-blue ${
+                className={`text-sm font-medium transition-colors hover:text-black ${
                   !isScrolled && isHome ? 'text-gray-200' : 'text-charcoal'
                 }`}
               >
@@ -63,7 +75,7 @@ const Navbar = () => {
             <Link 
               to="/contact" 
               className={`px-5 py-2.5 rounded text-sm font-medium transition-transform hover:scale-105 ${
-                !isScrolled && isHome ? 'bg-white text-primary-dark' : 'bg-primary-blue text-white'
+                !isScrolled && isHome ? 'bg-white text-primary-dark' : 'bg-black text-white hover:bg-neutral-800'
               }`}
             >
               Get Quote
@@ -94,7 +106,7 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className="block text-2xl font-semibold text-primary-dark hover:text-primary-blue"
+                  className="block text-2xl font-semibold text-primary-dark hover:text-black"
                 >
                   {link.name}
                 </Link>
@@ -103,7 +115,7 @@ const Navbar = () => {
             <div className="pt-6 animate-fade-up" style={{ animationDelay: `${navLinks.length * 100}ms` }}>
               <Link
                 to="/contact"
-                className="block text-center w-full bg-primary-blue text-white px-5 py-3 rounded font-medium"
+                className="block text-center w-full bg-black text-white px-5 py-3 rounded font-medium hover:bg-neutral-800 transition-colors"
               >
                 Get Quote
               </Link>

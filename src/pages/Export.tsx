@@ -21,7 +21,7 @@ const Export = () => {
       </section>
 
       {/* Trust Indicator */}
-      <div className="bg-primary-blue text-white py-4 text-center text-sm font-medium tracking-wide">
+      <div className="bg-black text-white py-4 text-center text-sm font-medium tracking-wide">
         "We handle customs. You focus on your project."
       </div>
 
@@ -34,7 +34,7 @@ const Export = () => {
             <div className="space-y-8">
               <div className="flex gap-4">
                 <div className="flex-shrink-0 mt-1">
-                  <Anchor className="text-primary-blue" size={32} />
+                  <Anchor className="text-black" size={32} />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-primary-dark mb-3">International Capability</h3>
@@ -46,7 +46,7 @@ const Export = () => {
 
               <div className="flex gap-4">
                 <div className="flex-shrink-0 mt-1">
-                  <Globe className="text-primary-blue" size={32} />
+                  <Globe className="text-black" size={32} />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-primary-dark mb-3">UK & Europe Focus</h3>
@@ -58,7 +58,7 @@ const Export = () => {
 
               <div className="flex gap-4">
                 <div className="flex-shrink-0 mt-1">
-                  <Package className="text-primary-blue" size={32} />
+                  <Package className="text-black" size={32} />
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-primary-dark mb-3">Packaging & Logistics</h3>
@@ -91,11 +91,11 @@ const Export = () => {
                 </div>
                 <p className="text-charcoal mb-4">We provide comprehensive export documentation to ensure rapid customs clearance:</p>
                 <ul className="space-y-3">
-                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-green-500" /> Commercial Invoices & Packing Lists</li>
-                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-green-500" /> Certificates of Origin</li>
-                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-green-500" /> Fumigation Certificates</li>
-                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-green-500" /> Acoustic & Fire Test Reports</li>
-                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-green-500" /> Bill of Lading (B/L)</li>
+                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-black" /> Commercial Invoices & Packing Lists</li>
+                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-black" /> Certificates of Origin</li>
+                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-black" /> Fumigation Certificates</li>
+                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-black" /> Acoustic & Fire Test Reports</li>
+                  <li className="flex items-center gap-2 text-sm text-charcoal"><CheckCircle size={16} className="text-black" /> Bill of Lading (B/L)</li>
                 </ul>
               </div>
             </div>

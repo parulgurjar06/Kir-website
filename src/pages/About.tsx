@@ -32,18 +32,18 @@ const About = () => {
               </p>
               
               <div className="space-y-6 mt-12">
-                <div className="bg-warm-gray p-8 rounded-lg border-l-4 border-primary-blue">
+                <div className="bg-warm-gray p-8 rounded-lg border-l-4 border-black">
                   <div className="flex items-center gap-3 mb-3">
-                    <Target className="text-primary-blue" size={24} />
+                    <Target className="text-black" size={24} />
                     <h3 className="text-xl font-bold text-primary-dark">Mission</h3>
                   </div>
                   <p className="text-charcoal">
                     To deliver acoustic environments that enhance human productivity and wellbeing, through technically superior, cost-efficient building materials.
                   </p>
                 </div>
-                <div className="bg-warm-gray p-8 rounded-lg border-l-4 border-secondary-blue">
+                <div className="bg-warm-gray p-8 rounded-lg border-l-4 border-neutral-400">
                   <div className="flex items-center gap-3 mb-3">
-                    <Globe className="text-secondary-blue" size={24} />
+                    <Globe className="text-neutral-500" size={24} />
                     <h3 className="text-xl font-bold text-primary-dark">Vision</h3>
                   </div>
                   <p className="text-charcoal">
@@ -56,7 +56,7 @@ const About = () => {
             <div className="relative">
               <div className="sticky top-32">
                 <img 
-                  src="https://images.unsplash.com/photo-1565620731358-e8c049d5c417?auto=format&fit=crop&w=800&q=80" 
+                  src="/images/about_factory.jpg" 
                   alt="Factory Operations" 
                   className="rounded-xl shadow-2xl w-full"
                 />
@@ -76,21 +76,21 @@ const About = () => {
 
           <div className="flex flex-wrap justify-center gap-8 mb-16">
             <div className="bg-gray-900/50 p-6 rounded-lg border border-gray-800 flex items-center gap-4 min-w-[250px]">
-              <Award className="text-primary-blue" size={32} />
+              <Award className="text-white" size={32} />
               <div>
                 <p className="font-bold">ISO 9001:2015</p>
                 <p className="text-xs text-gray-400 font-accent">Quality Management</p>
               </div>
             </div>
             <div className="bg-gray-900/50 p-6 rounded-lg border border-gray-800 flex items-center gap-4 min-w-[250px]">
-              <Shield className="text-primary-blue" size={32} />
+              <Shield className="text-white" size={32} />
               <div>
                 <p className="font-bold">CE Marked</p>
                 <p className="text-xs text-gray-400 font-accent">European Conformity</p>
               </div>
             </div>
             <div className="bg-gray-900/50 p-6 rounded-lg border border-gray-800 flex items-center gap-4 min-w-[250px]">
-              <CheckCircle className="text-primary-blue" size={32} />
+              <CheckCircle className="text-white" size={32} />
               <div>
                 <p className="font-bold">UKCA Ready</p>
                 <p className="text-xs text-gray-400 font-accent">UK Conformity Assessed</p>
@@ -101,7 +101,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {['Raw Material Sourcing', 'Precision CNC Machining', 'Acoustic Performance Testing', 'Export Packaging & QA'].map((step, i) => (
               <div key={i} className="text-center p-6 relative">
-                <div className="w-12 h-12 bg-primary-blue rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 relative z-10">
+                <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 relative z-10">
                   {i + 1}
                 </div>
                 {i !== 3 && <div className="hidden md:block absolute top-12 left-[60%] w-full h-[2px] bg-gray-800"></div>}

@@ -91,7 +91,7 @@ const Projects = () => {
                   />
                 </div>
                 <div className={`order-2 ${index % 2 !== 0 ? 'lg:order-1' : ''}`}>
-                  <span className="text-primary-blue font-accent text-sm font-bold tracking-wider uppercase mb-2 block">{project.sector}</span>
+                  <span className="text-neutral-500 font-accent text-sm font-bold tracking-wider uppercase mb-2 block">{project.sector}</span>
                   <h2 className="text-3xl font-bold text-primary-dark mb-6">{project.title}</h2>
                   
                   <div className="space-y-6">
@@ -111,7 +111,7 @@ const Projects = () => {
                   </div>
                   
                   <div className="mt-8">
-                    <Link to="/contact" className="inline-flex items-center text-primary-blue font-medium hover:text-secondary-blue">
+                    <Link to="/contact" className="inline-flex items-center text-black font-medium hover:text-neutral-600 transition-colors">
                       Similar project? Let's talk <ArrowRight size={16} className="ml-2" />
                     </Link>
                   </div>

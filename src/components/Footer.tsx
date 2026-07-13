@@ -10,7 +10,20 @@ const Footer = () => {
           {/* Brand & About */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 flex items-center justify-center rounded bg-primary-blue text-white font-bold text-xl">K</div>
+              <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* Left vertical acoustic slat (Stem) */}
+                <rect x="3" y="3" width="2.5" height="18" rx="1.25" fill="currentColor" />
+                
+                {/* Equalizer/Soundwave bars forming the right arms of K */}
+                {/* Upper diagonal arm */}
+                <rect x="7" y="9" width="2.5" height="6" rx="1.25" fill="currentColor" />
+                <rect x="11" y="6" width="2.5" height="6" rx="1.25" fill="currentColor" />
+                <rect x="15" y="3" width="2.5" height="6" rx="1.25" fill="currentColor" />
+                
+                {/* Lower diagonal arm */}
+                <rect x="11" y="12" width="2.5" height="6" rx="1.25" fill="currentColor" />
+                <rect x="15" y="15" width="2.5" height="6" rx="1.25" fill="currentColor" />
+              </svg>
               <span className="font-bold text-xl tracking-tight text-white">
                 KIR Enterprises
               </span>
@@ -27,12 +40,12 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-4">Products</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/products" className="hover:text-primary-blue transition-colors">Acoustic Wall Panels</Link></li>
-              <li><Link to="/products" className="hover:text-primary-blue transition-colors">Ceiling Panels</Link></li>
-              <li><Link to="/products" className="hover:text-primary-blue transition-colors">Sound Insulation</Link></li>
-              <li><Link to="/products" className="hover:text-primary-blue transition-colors">Acoustic Boards</Link></li>
-              <li><Link to="/products" className="hover:text-primary-blue transition-colors">PET Acoustic Panels</Link></li>
-              <li><Link to="/products" className="hover:text-primary-blue transition-colors">Custom Solutions</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">Acoustic Wall Panels</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">Ceiling Panels</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">Sound Insulation</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">Acoustic Boards</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">PET Acoustic Panels</Link></li>
+              <li><Link to="/products" className="hover:text-white transition-colors">Custom Solutions</Link></li>
             </ul>
           </div>
 
@@ -40,11 +53,10 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link to="/about" className="hover:text-primary-blue transition-colors">About Us</Link></li>
-              <li><Link to="/projects" className="hover:text-primary-blue transition-colors">Featured Projects</Link></li>
-              <li><Link to="/export" className="hover:text-primary-blue transition-colors">Export & Logistics</Link></li>
-              <li><Link to="/contact" className="hover:text-primary-blue transition-colors">Contact Us</Link></li>
-              <li><a href="#" className="hover:text-primary-blue transition-colors">Privacy Policy</a></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link to="/export" className="hover:text-white transition-colors">Export & Logistics</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
             </ul>
           </div>
 
@@ -56,19 +68,19 @@ const Footer = () => {
               <input 
                 type="email" 
                 placeholder="Email address" 
-                className="bg-gray-800 border border-gray-700 text-white px-3 py-2 text-sm rounded-l focus:outline-none focus:border-primary-blue w-full"
+                className="bg-gray-800 border border-gray-700 text-white px-3 py-2 text-sm rounded-l focus:outline-none focus:border-white w-full"
               />
-              <button className="bg-primary-blue text-white px-4 py-2 text-sm rounded-r hover:bg-secondary-blue transition-colors">
+              <button className="bg-white text-black px-4 py-2 text-sm rounded-r hover:bg-neutral-200 transition-colors font-medium">
                 Subscribe
               </button>
             </form>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-primary-blue flex-shrink-0" />
+                <MapPin size={18} className="text-white flex-shrink-0" />
                 <span>KIR Enterprises, Mumbai, India</span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={18} className="text-primary-blue flex-shrink-0" />
+                <Mail size={18} className="text-white flex-shrink-0" />
                 <a href="mailto:exports@kirenterprises.com" className="hover:text-white">exports@kirenterprises.com</a>
               </li>
             </ul>
@@ -80,13 +92,13 @@ const Footer = () => {
         <div className="border-t border-gray-800 pt-8 pb-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex flex-wrap items-center gap-6">
             <span className="flex items-center gap-2 text-xs font-accent text-gray-400">
-              <CheckCircle size={16} className="text-green-500" /> ISO 9001:2015 Certified
+              <CheckCircle size={16} className="text-white" /> ISO 9001:2015 Certified
             </span>
             <span className="flex items-center gap-2 text-xs font-accent text-gray-400">
-              <CheckCircle size={16} className="text-green-500" /> CE Marked
+              <CheckCircle size={16} className="text-white" /> CE Marked
             </span>
             <span className="flex items-center gap-2 text-xs font-accent text-gray-400">
-              <CheckCircle size={16} className="text-green-500" /> UKCA Ready
+              <CheckCircle size={16} className="text-white" /> UKCA Ready
             </span>
           </div>
           <div className="text-xs text-gray-500 text-center md:text-right">

@@ -8,11 +8,7 @@ export default {
     extend: {
       colors: {
         primary: {
-          dark: '#1A1A2E',
-          blue: '#2563EB',
-        },
-        secondary: {
-          blue: '#3B82F6',
+          dark: '#121212',
         },
         neutral: {
           white: '#FAFAFA',

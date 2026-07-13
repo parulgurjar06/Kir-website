@@ -9,7 +9,7 @@ const productsData = [
     category: 'Panels',
     desc: 'Fabric-wrapped modular panels for superior sound absorption.',
     specs: ['NRC 0.85', 'Fire Class A', 'Custom sizes'],
-    image: '/images/wall_panels.png',
+    image: '/images/wall_panels.jpg',
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const productsData = [
     category: 'Ceilings',
     desc: 'Suspended systems, concealed grids, and acoustic baffles.',
     specs: ['600×600/1200mm', 'Humidity resistant', 'NRC 0.90'],
-    image: '/images/ceiling_panels.png',
+    image: '/images/ceiling_panels.jpg',
   },
   {
     id: 3,
@@ -25,7 +25,7 @@ const productsData = [
     category: 'Insulation',
     desc: 'Mass-loaded barriers, resilient channels, and underlay.',
     specs: ['STC ratings > 50', 'High Density', 'Roll dimensions'],
-    image: '/images/sound_insulation.png',
+    image: '/images/sound_insulation.jpg',
   },
   {
     id: 4,
@@ -49,7 +49,7 @@ const productsData = [
     category: 'Bespoke',
     desc: 'Bespoke CNC cutting, branded panels, and unique shapes.',
     specs: ['MOQ 100 units', '2–4 week turnaround', 'Technical drawings'],
-    image: '/images/custom_acoustic.png',
+    image: '/images/custom_acoustic.jpg',
   },
 ];
 
@@ -121,7 +121,7 @@ const Products = () => {
                     <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 font-accent">Technical Highlights</h4>
                     <ul className="space-y-1">
                       {product.specs.map((spec, i) => (
-                        <li key={i} className="text-sm text-primary-dark flex items-center before:content-[''] before:w-1 before:h-1 before:bg-primary-blue before:rounded-full before:mr-2">
+                        <li key={i} className="text-sm text-primary-dark flex items-center before:content-[''] before:w-1 before:h-1 before:bg-black before:rounded-full before:mr-2">
                           {spec}
                         </li>
                       ))}
@@ -132,7 +132,7 @@ const Products = () => {
                     <a href="#" className="flex items-center justify-center gap-2 w-full py-2.5 border border-gray-200 text-charcoal text-sm font-medium rounded hover:bg-gray-50 transition-colors">
                       <Download size={16} /> Download Specifications
                     </a>
-                    <Link to="/contact" className="flex items-center justify-center gap-2 w-full py-2.5 bg-primary-blue text-white text-sm font-medium rounded hover:bg-secondary-blue transition-colors">
+                    <Link to="/contact" className="flex items-center justify-center gap-2 w-full py-2.5 bg-black text-white text-sm font-medium rounded hover:bg-neutral-800 transition-colors">
                       Request Quote
                     </Link>
                   </div>

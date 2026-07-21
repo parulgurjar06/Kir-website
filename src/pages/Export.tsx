@@ -1,4 +1,4 @@
-import { Ship, Package, FileText, CheckCircle, Anchor, Globe } from 'lucide-react';
+import { Ship, FileText, CheckCircle, Anchor, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Export = () => {
@@ -15,15 +15,10 @@ const Export = () => {
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center animate-fade-up">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">From Our Factory to Your Site. Seamlessly.</h1>
           <p className="text-xl text-gray-300 font-light">
-            We handle the complexities of international trade so you can focus on building.
+            Engineered acoustic solutions, delivered reliably to your project site.
           </p>
         </div>
       </section>
-
-      {/* Trust Indicator */}
-      <div className="bg-black text-white py-4 text-center text-sm font-medium tracking-wide">
-        "We handle customs. You focus on your project."
-      </div>
 
       {/* SECTIONS */}
       <section className="py-24 bg-neutral-white">
@@ -51,19 +46,7 @@ const Export = () => {
                 <div>
                   <h3 className="text-2xl font-bold text-primary-dark mb-3">UK & Europe Focus</h3>
                   <p className="text-charcoal leading-relaxed">
-                    Our products are engineered for the European market. We are UKCA marking ready, have Brexit-adjusted logistics pipelines, and maintain strong partnerships with London/UK distributors for rapid fulfillment.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-4">
-                <div className="flex-shrink-0 mt-1">
-                  <Package className="text-black" size={32} />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-primary-dark mb-3">Packaging & Logistics</h3>
-                  <p className="text-charcoal leading-relaxed">
-                    Acoustic materials require specialized handling. We utilize seaworthy packing, ISPM-15 compliant palletization, and rigorous container loading protocols to guarantee zero transit damage.
+                    Our products are engineered for the European market. We have robust logistics pipelines and maintain strong partnerships with London/UK distributors for rapid fulfillment.
                   </p>
                 </div>
               </div>
@@ -74,13 +57,13 @@ const Export = () => {
               <div className="bg-warm-gray p-8 rounded-xl border border-gray-200">
                 <div className="flex items-center gap-3 mb-6">
                   <Ship className="text-primary-dark" size={28} />
-                  <h3 className="text-xl font-bold text-primary-dark">OEM & Bulk Supply</h3>
+                  <h3 className="text-xl font-bold text-primary-dark">Bulk Supply</h3>
                 </div>
                 <p className="text-charcoal mb-6">
-                  We offer white-label manufacturing and custom branding for large-scale developers and distributors. Volume pricing tiers are available for FCL (Full Container Load) shipments.
+                  We offer extensive manufacturing capacity for large-scale developers and distributors. Volume pricing tiers are available for FCL (Full Container Load) shipments to support major projects.
                 </p>
                 <Link to="/contact" className="inline-block px-6 py-3 bg-primary-dark text-white rounded font-medium hover:bg-gray-800 transition-colors">
-                  Discuss OEM Partnership
+                  Discuss Bulk Order
                 </Link>
               </div>
 

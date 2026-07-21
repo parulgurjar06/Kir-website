@@ -10,7 +10,7 @@ const Home = () => {
           <img 
             src="/images/hero_bg.jpg" 
             alt="Acoustic Panel Installation" 
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-105 animate-[pulse_10s_ease-in-out_infinite]"
           />
           <div className="absolute inset-0 bg-primary-dark/70 backdrop-blur-[2px]"></div>
         </div>
@@ -23,10 +23,10 @@ const Home = () => {
             India-manufactured. Globally certified. Engineered for architects, contractors, and developers who refuse to compromise on acoustic performance.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-            <Link to="/contact" className="w-full sm:w-auto px-8 py-4 bg-black text-white rounded text-lg font-medium hover:bg-neutral-800 transition-colors">
-              Request a Quote
-            </Link>
-            <Link to="/products" className="w-full sm:w-auto px-8 py-4 border-2 border-white text-white rounded text-lg font-medium hover:bg-white hover:text-primary-dark transition-colors">
+            <button onClick={() => window.dispatchEvent(new CustomEvent('open-sample-modal'))} className="w-full sm:w-auto px-8 py-4 bg-white text-primary-dark rounded text-lg font-bold hover:bg-neutral-200 transition-all duration-300 hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+              Request Free Sample
+            </button>
+            <Link to="/products" className="w-full sm:w-auto px-8 py-4 border-2 border-white/50 text-white rounded text-lg font-medium hover:border-white transition-colors backdrop-blur-sm">
               Explore Products
             </Link>
           </div>

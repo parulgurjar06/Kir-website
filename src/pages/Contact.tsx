@@ -3,14 +3,45 @@ import { MapPin, Phone, Mail, Plus, Minus } from 'lucide-react';
 
 const Contact = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    const formData = new FormData(e.currentTarget);
+    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '');
+    formData.append("subject", "New General Inquiry - KIR Website");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        setIsSuccess(true);
+        e.currentTarget.reset();
+      } else {
+        alert("Something went wrong. Please try again or email us directly.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setIsSuccess(false), 5000);
+    }
+  };
 
   const faqs = [
-    { q: "What are your standard lead times?", a: "For standard acoustic panels, lead time is 2-3 weeks to port. Custom orders and OEM manufacturing typically require 4-6 weeks depending on volume and complexity." },
-    { q: "What is the Minimum Order Quantity (MOQ)?", a: "Our standard MOQ for export is a 20ft container (LCL shipments considered on a case-by-case basis). For custom bespoke panels, the MOQ is 100 units." },
+    { q: "What are your standard lead times?", a: "3–4 Weeks" },
     { q: "Do you provide physical samples?", a: "Yes, we ship comprehensive sample kits via DHL/FedEx to architects and developers globally. Sample costs are fully refundable against your first commercial order." },
     { q: "What are your payment terms for international orders?", a: "Standard terms are 30% T/T advance and 70% against the copy of the Bill of Lading (B/L). LC at sight is accepted for orders exceeding $50,000." },
-    { q: "Do you offer installation support?", a: "While we do not provide on-site installation outside India, we provide detailed technical drawings, installation guides, and video support. Our products are designed for straightforward installation by local contractors." },
-    { q: "What warranty do you offer?", a: "All KIR acoustic products come with a standard 5-year manufacturing defect warranty when installed according to our guidelines in climate-controlled environments." }
+    { q: "Do you offer installation support?", a: "While we do not provide on-site installation outside India, we provide detailed technical drawings, installation guides, and video support. Our products are designed for straightforward installation by local contractors." }
   ];
 
   return (
@@ -18,7 +49,7 @@ const Contact = () => {
       {/* HERO */}
       <section className="bg-primary-dark text-white py-20 bg-grain">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-up relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Let's Engineer Your Next Acoustic Environment.</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Let's Engineer Your Next Acoustic Environment.</h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
             Connect with our export specialists for specifications, pricing, and logistics.
           </p>
@@ -33,37 +64,37 @@ const Contact = () => {
             {/* Form */}
             <div className="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
               <h2 className="text-2xl font-bold text-primary-dark mb-6">Request a Quote</h2>
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Full Name</label>
-                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
+                    <input name="name" required type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Company</label>
-                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
+                    <input name="company" required type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Email Address</label>
-                    <input type="email" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
+                    <input name="email" required type="email" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Phone / WhatsApp</label>
-                    <input type="tel" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
+                    <input name="phone" required type="tel" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Country</label>
-                    <input type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
+                    <input name="country" required type="text" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black" />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-charcoal mb-2">Product Interest</label>
-                    <select className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black appearance-none">
+                    <select name="product" className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black appearance-none">
                       <option>Acoustic Wall Panels</option>
                       <option>Ceiling Panels</option>
                       <option>Sound Insulation</option>
@@ -75,11 +106,11 @@ const Contact = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-charcoal mb-2">Project Details & Volume Estimate</label>
-                  <textarea rows={4} className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black placeholder-gray-400" placeholder="Tell us about your project requirements..."></textarea>
+                  <textarea name="message" required rows={4} className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black placeholder-gray-400" placeholder="Tell us about your project requirements..."></textarea>
                 </div>
 
-                <button type="submit" className="w-full py-4 bg-black text-white font-bold rounded hover:bg-neutral-800 transition-colors text-lg">
-                  Send Inquiry
+                <button disabled={isSubmitting} type="submit" className="w-full py-4 bg-black text-white font-bold rounded hover:bg-neutral-800 transition-colors text-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                  {isSubmitting ? 'Sending...' : (isSuccess ? 'Message Sent Successfully!' : 'Send Inquiry')}
                 </button>
               </form>
             </div>

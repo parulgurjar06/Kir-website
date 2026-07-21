@@ -44,6 +44,7 @@ const Footer = () => {
               <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link to="/export" className="hover:text-white transition-colors">Export & Logistics</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><button onClick={() => window.dispatchEvent(new CustomEvent('open-sample-modal'))} className="hover:text-white transition-colors text-left">Request Sample</button></li>
               <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
             </ul>
           </div>
@@ -83,10 +84,10 @@ const Footer = () => {
               <CheckCircle size={16} className="text-white" /> ISO 9001:2015 Certified
             </span>
             <span className="flex items-center gap-2 text-xs font-accent text-gray-400">
-              <CheckCircle size={16} className="text-white" /> CE Marked
+              <CheckCircle size={16} className="text-white" /> Fire Resistant Products
             </span>
             <span className="flex items-center gap-2 text-xs font-accent text-gray-400">
-              <CheckCircle size={16} className="text-white" /> UKCA Ready
+              <CheckCircle size={16} className="text-white" /> Comprehensive Products Range
             </span>
           </div>
           <div className="text-xs text-gray-500 text-center md:text-right">

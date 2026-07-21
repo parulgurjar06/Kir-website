@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const productsData = [
@@ -21,14 +20,22 @@ const productsData = [
   },
   {
     id: 3,
-    name: 'Sound Insulation',
+    name: 'Glasswool Roll',
     category: 'Insulation',
-    desc: 'Mass-loaded barriers, resilient channels, and underlay.',
-    specs: ['STC ratings > 50', 'High Density', 'Roll dimensions'],
-    image: '/images/sound_insulation.jpg',
+    desc: 'High-density thermal and acoustic insulation rolls.',
+    specs: ['Excellent thermal resistance', 'Non-combustible', 'Lightweight'],
+    image: '/images/glasswool_roll.png',
   },
   {
     id: 4,
+    name: 'MLV / Vinyl Sheet',
+    category: 'Insulation',
+    desc: 'Mass Loaded Vinyl for superior sound transmission loss.',
+    specs: ['STC ratings > 50', 'High Density', 'Roll dimensions'],
+    image: '/images/mlv_roll.png',
+  },
+  {
+    id: 5,
     name: 'Acoustic Boards',
     category: 'Panels',
     desc: 'MDF core, perforated, and slotted wooden designs.',
@@ -36,7 +43,7 @@ const productsData = [
     image: '/images/acoustic_boards.png',
   },
   {
-    id: 5,
+    id: 6,
     name: 'PET Acoustic Panels',
     category: 'Eco-Friendly',
     desc: 'Recycled polyester, eco-friendly, and colorful options.',
@@ -44,16 +51,24 @@ const productsData = [
     image: '/images/pet_panels.png',
   },
   {
-    id: 6,
+    id: 7,
     name: 'Custom Solutions',
     category: 'Bespoke',
     desc: 'Bespoke CNC cutting, branded panels, and unique shapes.',
-    specs: ['MOQ 100 units', '2–4 week turnaround', 'Technical drawings'],
+    specs: ['Fully customizable designs', '2–4 week turnaround', 'Technical drawings'],
     image: '/images/custom_acoustic.jpg',
+  },
+  {
+    id: 8,
+    name: 'Modular Pods',
+    category: 'Modular Pods',
+    desc: 'Pre-fabricated, soundproof modular pods for open offices.',
+    specs: ['Integrated ventilation', 'Acoustic glass', 'Plug & play'],
+    image: '/images/modular_pod.png',
   },
 ];
 
-const categories = ['All', 'Panels', 'Ceilings', 'Insulation', 'Eco-Friendly', 'Bespoke'];
+const categories = ['All', 'Panels', 'Ceilings', 'Insulation', 'Modular Pods', 'Eco-Friendly', 'Bespoke'];
 
 const Products = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -100,12 +115,13 @@ const Products = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProducts.map((product) => (
-              <div key={product.id} className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col">
-                <div className="h-56 overflow-hidden">
+              <div key={product.id} className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 flex flex-col relative">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gray-400 to-black scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 z-10"></div>
+                <div className="h-56 overflow-hidden relative">
                   <img 
                     src={product.image} 
                     alt={product.name} 
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
                 <div className="p-6 flex-grow flex flex-col">
@@ -128,11 +144,11 @@ const Products = () => {
                     </ul>
                   </div>
 
-                  <div className="flex flex-col gap-3 mt-auto">
-                    <a href="#" className="flex items-center justify-center gap-2 w-full py-2.5 border border-gray-200 text-charcoal text-sm font-medium rounded hover:bg-gray-50 transition-colors">
-                      <Download size={16} /> Download Specifications
-                    </a>
-                    <Link to="/contact" className="flex items-center justify-center gap-2 w-full py-2.5 bg-black text-white text-sm font-medium rounded hover:bg-neutral-800 transition-colors">
+                  <div className="flex flex-col gap-3 mt-auto relative z-20">
+                    <button onClick={() => window.dispatchEvent(new CustomEvent('open-sample-modal', { detail: { product: product.name } }))} className="flex items-center justify-center gap-2 w-full py-2.5 bg-black text-white text-sm font-medium rounded hover:bg-neutral-800 transition-colors shadow-md hover:shadow-lg">
+                      Request Free Sample
+                    </button>
+                    <Link to="/contact" className="flex items-center justify-center gap-2 w-full py-2.5 border border-gray-200 text-charcoal text-sm font-medium rounded hover:bg-gray-50 transition-colors">
                       Request Quote
                     </Link>
                   </div>

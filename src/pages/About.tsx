@@ -1,4 +1,4 @@
-import { Shield, Target, Globe, Award, CheckCircle } from 'lucide-react';
+import { Shield, Target, Globe, Award } from 'lucide-react';
 
 const About = () => {
   return (
@@ -70,7 +70,7 @@ const About = () => {
       <section className="py-24 bg-primary-dark text-white bg-grain">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Quality & Compliance</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Quality & Compliance</h2>
             <p className="text-gray-400 max-w-2xl mx-auto">We engineer our products to meet the most stringent international building codes.</p>
           </div>
 
@@ -85,15 +85,15 @@ const About = () => {
             <div className="bg-gray-900/50 p-6 rounded-lg border border-gray-800 flex items-center gap-4 min-w-[250px]">
               <Shield className="text-white" size={32} />
               <div>
-                <p className="font-bold">CE Marked</p>
-                <p className="text-xs text-gray-400 font-accent">European Conformity</p>
+                <p className="font-bold">Fire Resistant Products</p>
+                <p className="text-xs text-gray-400 font-accent">Certified Safety</p>
               </div>
             </div>
             <div className="bg-gray-900/50 p-6 rounded-lg border border-gray-800 flex items-center gap-4 min-w-[250px]">
-              <CheckCircle className="text-white" size={32} />
+              <Target className="text-white" size={32} />
               <div>
-                <p className="font-bold">UKCA Ready</p>
-                <p className="text-xs text-gray-400 font-accent">UK Conformity Assessed</p>
+                <p className="font-bold">Products</p>
+                <p className="text-xs text-gray-400 font-accent">Comprehensive Range</p>
               </div>
             </div>
           </div>

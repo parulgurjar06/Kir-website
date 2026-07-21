@@ -3,6 +3,8 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFAB from './components/WhatsAppFAB';
+import RequestSampleModal from './components/RequestSampleModal';
+import { Analytics } from '@vercel/analytics/react';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -36,6 +38,8 @@ function App() {
       </main>
       <Footer />
       <WhatsAppFAB />
+      <RequestSampleModal />
+      <Analytics />
     </div>
   );
 }

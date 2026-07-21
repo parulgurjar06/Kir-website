@@ -70,7 +70,7 @@ const Projects = () => {
       {/* HERO */}
       <section className="bg-primary-dark text-white py-20 bg-grain relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 animate-fade-up">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Acoustic Performance. Proven in Practice.</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Acoustic Performance. Proven in Practice.</h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
             Explore how KIR Enterprises solves complex acoustic challenges across diverse sectors globally.
           </p>
@@ -80,40 +80,38 @@ const Projects = () => {
       {/* CASE STUDIES */}
       <section className="py-24 bg-neutral-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-24">
-            {projectsData.map((project, index) => (
-              <div key={project.id} className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${index % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
-                <div className={`order-1 ${index % 2 !== 0 ? 'lg:order-2' : ''}`}>
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-[400px] object-cover rounded-xl shadow-lg"
-                  />
-                </div>
-                <div className={`order-2 ${index % 2 !== 0 ? 'lg:order-1' : ''}`}>
-                  <span className="text-neutral-500 font-accent text-sm font-bold tracking-wider uppercase mb-2 block">{project.sector}</span>
-                  <h2 className="text-3xl font-bold text-primary-dark mb-6">{project.title}</h2>
-                  
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2 font-accent">The Challenge</h4>
-                      <p className="text-charcoal">{project.challenge}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {projectsData.map((project) => (
+              <div key={project.id} className="group relative bg-black rounded-xl overflow-hidden cursor-pointer h-[450px] md:h-[600px] shadow-lg">
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover opacity-80 group-hover:opacity-40 group-hover:scale-105 transition-all duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent pointer-events-none"></div>
+                
+                <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-end">
+                  <div className="transform translate-y-16 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                    <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md text-white text-xs font-accent font-bold tracking-wider uppercase mb-4 rounded border border-white/20">{project.sector}</span>
+                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">{project.title}</h2>
+                    
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                      <div className="space-y-4 mb-6">
+                        <div>
+                          <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-accent">The Challenge</h4>
+                          <p className="text-gray-200 text-sm">{project.challenge}</p>
+                        </div>
+                        <div>
+                          <h4 className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-accent">The Result</h4>
+                          <p className="text-white text-sm font-medium">{project.result}</p>
+                        </div>
+                        <p className="text-xs text-gray-400 italic">Products: {project.products}</p>
+                      </div>
+                      
+                      <Link to="/contact" className="inline-flex items-center text-white text-sm font-bold hover:text-gray-300 transition-colors uppercase tracking-wide">
+                        Discuss Similar Project <ArrowRight size={16} className="ml-2" />
+                      </Link>
                     </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2 font-accent">The Solution</h4>
-                      <p className="text-charcoal">{project.solution}</p>
-                    </div>
-                    <div className="bg-warm-gray p-4 rounded-lg">
-                      <h4 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2 font-accent">The Result</h4>
-                      <p className="text-primary-dark font-medium">{project.result}</p>
-                    </div>
-                    <p className="text-sm text-gray-500 italic">Products: {project.products}</p>
-                  </div>
-                  
-                  <div className="mt-8">
-                    <Link to="/contact" className="inline-flex items-center text-black font-medium hover:text-neutral-600 transition-colors">
-                      Similar project? Let's talk <ArrowRight size={16} className="ml-2" />
-                    </Link>
                   </div>
                 </div>
               </div>

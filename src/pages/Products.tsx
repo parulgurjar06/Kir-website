@@ -146,7 +146,7 @@ const Products = () => {
 
                   <div className="flex flex-col gap-3 mt-auto relative z-20">
                     <button onClick={() => window.dispatchEvent(new CustomEvent('open-sample-modal', { detail: { product: product.name } }))} className="flex items-center justify-center gap-2 w-full py-2.5 bg-black text-white text-sm font-medium rounded hover:bg-neutral-800 transition-colors shadow-md hover:shadow-lg">
-                      Request Free Sample
+                      Request Sample
                     </button>
                     <Link to="/contact" className="flex items-center justify-center gap-2 w-full py-2.5 border border-gray-200 text-charcoal text-sm font-medium rounded hover:bg-gray-50 transition-colors">
                       Request Quote

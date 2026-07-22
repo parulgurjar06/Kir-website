@@ -68,7 +68,7 @@ const RequestSampleModal = () => {
         
         {/* Header */}
         <div className="flex justify-between items-center p-6 border-b border-gray-100 bg-warm-gray/50">
-          <h2 className="text-xl font-bold text-primary-dark">Request a Free Sample</h2>
+          <h2 className="text-xl font-bold text-primary-dark">Request a Sample</h2>
           <button onClick={closeModal} className="text-gray-400 hover:text-black transition-colors">
             <X size={24} />
           </button>
@@ -148,7 +148,7 @@ const RequestSampleModal = () => {
 
               <div className="pt-2">
                 <button disabled={isSubmitting} type="submit" className="w-full py-3 bg-black text-white font-bold rounded hover:bg-neutral-800 transition-colors shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed">
-                  <span className="relative z-10">{isSubmitting ? 'Sending...' : 'Request Free Sample'}</span>
+                  <span className="relative z-10">{isSubmitting ? 'Sending...' : 'Request Sample'}</span>
                   <div className="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
                 </button>
               </div>

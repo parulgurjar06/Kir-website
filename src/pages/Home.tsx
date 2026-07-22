@@ -24,7 +24,7 @@ const Home = () => {
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <button onClick={() => window.dispatchEvent(new CustomEvent('open-sample-modal'))} className="w-full sm:w-auto px-8 py-4 bg-white text-primary-dark rounded text-lg font-bold hover:bg-neutral-200 transition-all duration-300 hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
-              Request Free Sample
+              Request Sample
             </button>
             <Link to="/products" className="w-full sm:w-auto px-8 py-4 border-2 border-white/50 text-white rounded text-lg font-medium hover:border-white transition-colors backdrop-blur-sm">
               Explore Products

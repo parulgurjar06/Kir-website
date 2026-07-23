@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Globe, Cog, ArrowRight, Star } from 'lucide-react';
+import { productsData } from './Products';
 
 const Home = () => {
   return (
@@ -78,14 +79,7 @@ const Home = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { name: 'Acoustic Wall Panels', image: '/images/wall_panels.jpg', desc: 'High-performance acoustic solutions engineered for demanding commercial environments.' },
-              { name: 'Ceiling Panels', image: '/images/ceiling_panels.jpg', desc: 'Suspended systems, concealed grids, and acoustic baffles.' },
-              { name: 'Sound Insulation', image: '/images/sound_insulation.jpg', desc: 'Mass-loaded barriers, resilient channels, and underlay.' },
-              { name: 'Acoustic Boards', image: '/images/acoustic_boards.png', desc: 'MDF core, perforated, and slotted wooden designs.' },
-              { name: 'PET Panels', image: '/images/pet_panels.png', desc: 'Recycled polyester, eco-friendly, and colorful options.' },
-              { name: 'Custom Solutions', image: '/images/custom_acoustic.jpg', desc: 'Bespoke CNC cutting, branded panels, and unique shapes.' }
-            ].map((product, i) => (
+            {productsData.map((product, i) => (
               <div key={i} className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
                 <div className="h-48 overflow-hidden">
                   <img 

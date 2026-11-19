@@ -1,10 +1,12 @@
+import { whatsappLink } from '../config';
+
 const WhatsAppFAB = () => {
   return (
     <a
-      href="https://wa.me/910000000000?text=Hi,%20I%20would%20like%20to%20chat%20with%20your%20export%20team."
+      href={whatsappLink("Hi, I would like to chat with your export team.")}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 group flex items-center justify-center w-14 h-14 bg-black text-white border border-neutral-800 rounded-full shadow-lg hover:shadow-xl hover:bg-neutral-900 transition-all hover:scale-110"
+      className="fixed bottom-6 right-6 z-50 group animate-[wa-ring_2.6s_ease-out_infinite] flex items-center justify-center w-14 h-14 bg-black text-white border border-neutral-800 rounded-full shadow-lg hover:shadow-xl hover:bg-neutral-900 transition-all hover:scale-110"
       title="Chat with our export team"
     >
       <svg

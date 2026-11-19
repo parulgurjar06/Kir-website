@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { MAPS_LINK } from '../config';
 import { Mail, MapPin, CheckCircle, Globe } from 'lucide-react';
 
 const Footer = () => {
@@ -66,7 +67,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-white flex-shrink-0" />
-                <span>KIR Enterprises, Mumbai, India</span>
+                <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-white">KIR Enterprises, 25 Gurukripa Regency, Indore, Madhya Pradesh, India</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-white flex-shrink-0" />

@@ -31,7 +31,7 @@ const Navbar = () => {
   const isHome = location.pathname === '/';
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'glass py-3' : 'bg-transparent py-5'}`}>
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'glass shadow-sm py-3' : 'bg-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
@@ -45,17 +45,20 @@ const Navbar = () => {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                to={link.path}
-                className={`text-sm font-medium transition-colors hover:text-black ${
-                  !isScrolled && isHome ? 'text-gray-200' : 'text-charcoal'
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active = location.pathname === link.path;
+              return (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={`relative text-sm font-medium transition-colors py-1 after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:bg-current after:transition-all after:duration-300 ${
+                    active ? 'after:w-full' : 'after:w-0 hover:after:w-full'
+                  } ${!isScrolled && isHome ? 'text-gray-100' : 'text-charcoal hover:text-black'}`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </div>
 
           {/* CTA */}

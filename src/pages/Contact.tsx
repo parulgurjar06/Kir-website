@@ -1,14 +1,17 @@
 import { useState } from 'react';
+import { ADDRESS, MAPS_LINK, DIRECTIONS_LINK, PHONE_DISPLAY, PHONE_TEL } from '../config';
 import { MapPin, Phone, Mail, Plus, Minus } from 'lucide-react';
 
 const Contact = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError('');
 
     const formData = new FormData(e.currentTarget);
     formData.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '');
@@ -26,11 +29,11 @@ const Contact = () => {
         setIsSuccess(true);
         e.currentTarget.reset();
       } else {
-        alert("Something went wrong. Please try again or email us directly.");
+        setError("Something went wrong. Please try again or email us directly.");
       }
     } catch (error) {
       console.error(error);
-      alert("Network error. Please try again.");
+      setError("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
       setTimeout(() => setIsSuccess(false), 5000);
@@ -109,6 +112,7 @@ const Contact = () => {
                   <textarea name="message" required rows={4} className="w-full px-4 py-3 bg-warm-gray border border-gray-200 rounded focus:outline-none focus:border-black focus:ring-1 focus:ring-black placeholder-gray-400" placeholder="Tell us about your project requirements..."></textarea>
                 </div>
 
+                {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
                 <button disabled={isSubmitting} type="submit" className="w-full py-4 bg-black text-white font-bold rounded hover:bg-neutral-800 transition-colors text-lg disabled:opacity-50 disabled:cursor-not-allowed">
                   {isSubmitting ? 'Sending...' : (isSuccess ? 'Message Sent Successfully!' : 'Send Inquiry')}
                 </button>
@@ -126,7 +130,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h4 className="font-bold text-primary-dark text-lg">Headquarters & Manufacturing</h4>
-                      <p className="text-charcoal mt-1">KIR Enterprises, Industrial Estate, Mumbai, Maharashtra, India 400001</p>
+                      <p className="text-charcoal mt-1">KIR Enterprises, {ADDRESS}</p>
                     </div>
                   </div>
                   
@@ -146,7 +150,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <h4 className="font-bold text-primary-dark text-lg">Global Sales</h4>
-                      <p className="text-charcoal mt-1">+91 98765 43210</p>
+                      <a href={`tel:${PHONE_TEL}`} className="text-charcoal mt-1 block hover:text-black hover:underline">{PHONE_DISPLAY}</a>
                     </div>
                   </div>
 
@@ -158,17 +162,20 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="h-64 bg-warm-gray rounded-xl border border-gray-200 overflow-hidden relative group">
-                <img 
-                  src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" 
-                  alt="Map Location" 
-                  className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-opacity"
-                />
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="bg-white px-4 py-2 rounded shadow-md font-medium text-primary-dark flex items-center gap-2">
-                    <MapPin className="text-black" size={18} /> View on Google Maps
+              {/* Location */}
+              <div className="rounded-xl border border-gray-200 overflow-hidden bg-warm-gray">
+                <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="group relative block h-52 overflow-hidden" aria-label="Open our location in Google Maps">
+                  <img src="/images/about_factory.jpg" alt="" className="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-4">
+                    <span className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center shadow-lg"><MapPin size={22} /></span>
+                    <span className="bg-white px-4 py-2 rounded shadow-md font-medium text-primary-dark text-sm">View on Google Maps</span>
                   </div>
+                </a>
+                <div className="p-4 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between bg-white">
+                  <p className="text-sm text-charcoal">{ADDRESS}</p>
+                  <a href={DIRECTIONS_LINK} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-center px-4 py-2 bg-black text-white text-sm font-medium rounded hover:bg-neutral-800 transition-colors">
+                    Get Directions
+                  </a>
                 </div>
               </div>
             </div>

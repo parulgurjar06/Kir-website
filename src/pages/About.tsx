@@ -1,18 +1,26 @@
 import { Shield, Target, Globe, Award } from 'lucide-react';
+import { useScene3D } from '../three/sceneState';
 
 const About = () => {
+  const scene = useScene3D();
   return (
     <div className="w-full pt-20">
       {/* SECTION 1: HERO */}
-      <section className="relative h-[50vh] flex items-center justify-center overflow-hidden bg-primary-dark bg-grain">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/90 to-transparent z-10"></div>
-        <img 
-          src="https://images.unsplash.com/photo-1541888086925-ebca89ba716e?auto=format&fit=crop&w=1920&q=80" 
-          alt="Acoustic Pattern" 
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-        />
+      <section className={`relative h-[50vh] flex items-center justify-center overflow-hidden ${scene ? '' : 'bg-primary-dark bg-grain'}`}>
+        {scene ? (
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(255,255,255,0.85),transparent_70%)] z-10"></div>
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/90 to-transparent z-10"></div>
+            <img
+              src="https://images.unsplash.com/photo-1541888086925-ebca89ba716e?auto=format&fit=crop&w=1920&q=80"
+              alt="Acoustic Pattern"
+              className="absolute inset-0 w-full h-full object-cover opacity-30"
+            />
+          </>
+        )}
         <div className="relative z-20 max-w-7xl mx-auto px-4 w-full animate-fade-up">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+          <h1 className={`text-4xl md:text-6xl font-bold mb-4 ${scene ? 'text-primary-dark' : '!text-white'}`}>
             Built on Precision.<br/>Driven by Export.
           </h1>
         </div>

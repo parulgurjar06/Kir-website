@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ADDRESS, MAPS_LINK, DIRECTIONS_LINK, PHONE_DISPLAY, PHONE_TEL } from '../config';
 import { MapPin, Phone, Mail, Plus, Minus } from 'lucide-react';
+import { useScene3D } from '../three/sceneState';
 
 const Contact = () => {
+  const scene = useScene3D();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -50,10 +52,10 @@ const Contact = () => {
   return (
     <div className="w-full pt-20">
       {/* HERO */}
-      <section className="bg-primary-dark text-white py-20 bg-grain">
+      <section className={`${scene ? 'py-28 md:py-36 text-primary-dark' : 'text-white py-20 bg-primary-dark bg-grain'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-up relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Let's Engineer Your Next Acoustic Environment.</h1>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
+          <h1 className={`text-4xl md:text-5xl font-bold mb-4 max-w-3xl mx-auto ${scene ? 'text-primary-dark' : '!text-white'}`}>Let's Engineer Your Next Acoustic Environment.</h1>
+          <p className={`max-w-2xl mx-auto text-lg ${scene ? 'text-charcoal' : 'text-gray-400'}`}>
             Connect with our export specialists for specifications, pricing, and logistics.
           </p>
         </div>

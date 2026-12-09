@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { useScene3D } from '../three/sceneState';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -28,10 +29,13 @@ const Navbar = () => {
     { name: 'Contact', path: '/contact' },
   ];
 
+  const scene3d = useScene3D();
   const isHome = location.pathname === '/';
+  // With the bright 3D theme the bar is always dark-on-light; the legacy photo hero is dark.
+  const onDark = !scene3d && isHome && !isScrolled;
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'glass shadow-sm py-3' : 'bg-transparent py-5'}`}>
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? (onDark ? 'bg-black/55 backdrop-blur-md border-b border-white/10 py-3' : 'glass shadow-sm py-3') : 'bg-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
@@ -39,7 +43,7 @@ const Navbar = () => {
             <img 
               src="/images/logo.png" 
               alt="KIR Enterprises" 
-              className={`h-12 w-auto transition-all ${!isScrolled && isHome ? 'invert filter brightness-0' : ''}`} 
+              className={`h-12 w-auto transition-all ${onDark ? 'invert filter brightness-0' : ''}`} 
             />
           </Link>
 
@@ -53,7 +57,7 @@ const Navbar = () => {
                   to={link.path}
                   className={`relative text-sm font-medium transition-colors py-1 after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:bg-current after:transition-all after:duration-300 ${
                     active ? 'after:w-full' : 'after:w-0 hover:after:w-full'
-                  } ${!isScrolled && isHome ? 'text-gray-100' : 'text-charcoal hover:text-black'}`}
+                  } ${onDark ? 'text-gray-100 hover:text-white' : 'text-charcoal hover:text-black'}`}
                 >
                   {link.name}
                 </Link>
@@ -66,7 +70,7 @@ const Navbar = () => {
             <Link 
               to="/contact" 
               className={`px-5 py-2.5 rounded text-sm font-medium transition-transform hover:scale-105 ${
-                !isScrolled && isHome ? 'bg-white text-primary-dark' : 'bg-black text-white hover:bg-neutral-800'
+                onDark ? 'bg-white text-primary-dark' : 'bg-black text-white hover:bg-neutral-800'
               }`}
             >
               Get Quote
@@ -77,7 +81,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`${!isScrolled && isHome ? 'text-white' : 'text-primary-dark'}`}
+              className={`${onDark ? 'text-white' : 'text-primary-dark'}`}
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>

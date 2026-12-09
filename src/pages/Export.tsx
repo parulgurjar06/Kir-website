@@ -1,20 +1,28 @@
 import { Ship, FileText, CheckCircle, Anchor, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useScene3D } from '../three/sceneState';
 
 const Export = () => {
+  const scene = useScene3D();
   return (
     <div className="w-full pt-20">
       {/* HERO */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <img 
-          src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=80" 
-          alt="Shipping Containers" 
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-primary-dark/80 backdrop-blur-[2px]"></div>
+        {scene ? (
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.85),transparent_70%)]"></div>
+        ) : (
+          <>
+            <img
+              src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=80"
+              alt="Shipping Containers"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-primary-dark/80 backdrop-blur-[2px]"></div>
+          </>
+        )}
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center animate-fade-up">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">From Our Factory to Your Site. Seamlessly.</h1>
-          <p className="text-xl text-gray-300 font-light">
+          <h1 className={`text-4xl md:text-6xl font-bold mb-6 ${scene ? 'text-primary-dark' : '!text-white'}`}>From Our Factory to Your Site. Seamlessly.</h1>
+          <p className={`text-xl ${scene ? 'text-charcoal' : 'text-gray-300 font-light'}`}>
             Engineered acoustic solutions, delivered reliably to your project site.
           </p>
         </div>
